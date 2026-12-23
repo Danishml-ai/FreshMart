@@ -1,0 +1,35 @@
+﻿@model FreshMart.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-5">
+    <h2 class="text-success mb-4">Checkout</h2>
+
+    <div class="card shadow p-4">
+        <form asp-controller="Checkout" asp-action="PlaceOrder" method="post">
+
+            <div class="mb-3">
+                <label asp-for="CustomerName" class="form-label">
+                    Customer Name
+                </label>
+
+                <input asp-for="CustomerName" class="form-control"
+                       placeholder="Enter your full name" />
+
+                <span asp-validation-for="CustomerName"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Place Order
+            </button>
+
+            <a asp-controller="Cart" asp-action="Index"
+               class="btn btn-outline-secondary">
+                Back to Cart
+            </a>
+        </form>
+    </div>
+</div>

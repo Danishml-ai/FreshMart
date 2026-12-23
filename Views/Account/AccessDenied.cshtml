@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container text-center my-5">
+
+    <h1 class="text-danger fw-bold">Access Denied!</h1>
+
+    <h4>You don't have permission to access this page.</h4>
+
+    <p class="text-muted">
+        Only FreshMart administrators can access the Admin Dashboard.
+    </p>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-success mt-3">
+        Back to Home
+    </a>
+
+</div>

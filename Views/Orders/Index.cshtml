@@ -1,0 +1,81 @@
+﻿@model IEnumerable<FreshMart.Models.Order>
+
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-success mb-4">My Order History</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            You have not placed any orders yet.
+        </div>
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="btn btn-success">
+            Start Shopping
+        </a>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-success text-white">
+                    <strong>Order #@order.Id</strong>
+                    <span class="float-end">
+                        @order.OrderDate.ToString("dd MMM yyyy")
+                    </span>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Customer:</strong>
+                        @order.CustomerName
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="badge bg-warning text-dark">
+                            @order.Status
+                        </span>
+                    </p>
+
+                    <h6>Purchased Products</h6>
+
+                    <ul>
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <li>
+                                @item.ProductName -
+                                Quantity: @item.Quantity -
+                                Rs. @(item.Price * item.Quantity)
+                            </li>
+                        }
+                    </ul>
+
+                    <hr />
+
+                    <h5 class="text-success">
+                        Total: Rs. @order.TotalAmount
+                    </h5>
+
+                    <a asp-controller="Orders"
+                       asp-action="Details"
+                       asp-route-id="@order.Id"
+                       class="btn btn-outline-success mt-2">
+                        View Order Details
+                    </a>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

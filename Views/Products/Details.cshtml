@@ -1,0 +1,41 @@
+﻿@model FreshMart.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-success">@Model.Name</h2>
+
+        <hr />
+
+        <p><strong>Category:</strong> @Model.Category</p>
+
+        <p><strong>Price:</strong> Rs. @Model.Price</p>
+
+        <p><strong>Description:</strong> @Model.Description</p>
+
+        <p><strong>Available Stock:</strong> @Model.Stock</p>
+
+        <form asp-controller="Cart"
+              asp-action="AddToCart"
+              method="post">
+
+            <input type="hidden"
+                   name="productId"
+                   value="@Model.Id" />
+
+            <button type="submit"
+                    class="btn btn-success">
+                Add to Cart
+            </button>
+        </form>
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="btn btn-outline-secondary mt-3">
+            Back to Products
+        </a>
+    </div>
+</div>

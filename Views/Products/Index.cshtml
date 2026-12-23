@@ -1,0 +1,227 @@
+﻿@model IEnumerable<FreshMart.Models.Product>
+
+@{
+    ViewData["Title"] = "Our Products";
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-success">Our Grocery Products</h1>
+        <p class="text-muted">Fresh products for your everyday needs.</p>
+
+        <!-- Product Search -->
+        <form asp-controller="Products"
+              asp-action="Index"
+              method="get"
+              class="row justify-content-center mb-4">
+
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.Search"
+                           class="form-control"
+                           placeholder="Search products..." />
+
+                    <button type="submit" class="btn btn-success">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Product Sorting -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-4">
+
+                <form asp-controller="Products"
+                      asp-action="Index"
+                      method="get">
+
+                    <input type="hidden"
+                           name="search"
+                           value="@ViewBag.Search" />
+
+                    <input type="hidden"
+                           name="category"
+                           value="@ViewBag.Category" />
+
+                    <label class="form-label fw-bold">
+                        Sort Products
+                    </label>
+
+                    <select name="sortOrder"
+                            class="form-select"
+                            onchange="this.form.submit()">
+
+                        <option value=""
+                                selected="@(string.IsNullOrEmpty(ViewBag.SortOrder))">
+                            Default Order
+                        </option>
+
+                        <option value="price_asc"
+                                selected="@(ViewBag.SortOrder == "price_asc")">
+                            Price: Low to High
+                        </option>
+
+                        <option value="price_desc"
+                                selected="@(ViewBag.SortOrder == "price_desc")">
+                            Price: High to Low
+                        </option>
+
+                        <option value="name_asc"
+                                selected="@(ViewBag.SortOrder == "name_asc")">
+                            Name: A to Z
+                        </option>
+
+                    </select>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Products -->
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h3 class="text-muted">No Products Found!</h3>
+
+            <p>
+                Try searching with another product name or category.
+            </p>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="btn btn-success">
+                View All Products
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var product in Model)
+            {
+                var imageName = product.Name switch
+                {
+                    "Fresh Apples" => "apples.jpg",
+                    "Fresh Bananas" => "bananas.jpg",
+                    "Fresh Milk" => "milk.jpg",
+                    "Fresh Bread" => "bread.jpg",
+                    "Fresh Tomatoes" => "tomatoes.jpg",
+                    "Fresh Potatoes" => "potatoes.jpg",
+                    "Fresh Chicken" => "chicken.jpg",
+                    "Orange Juice" => "juice.jpg",
+                    "Potato Chips" => "chips.jpg",
+                    _ => "apples.jpg"
+                };
+
+                <div class="col-6 col-md-3">
+                    <div class="product-card shadow-sm p-3 h-100">
+
+                        <div class="product-image mb-3">
+                            <img src="/images/@imageName"
+                                 alt="@product.Name"
+                                 class="img-fluid rounded"
+                                 style="width:100%; height:180px; object-fit:cover;" />
+                        </div>
+
+                        <h5>@product.Name</h5>
+
+                        <p class="text-muted">
+                            @product.Category
+                        </p>
+
+                        <p class="product-price fw-bold text-success">
+                            Rs. @product.Price
+                        </p>
+
+                        <p>Available stock: @product.Stock</p>
+
+                        <form asp-controller="Cart"
+                              asp-action="AddToCart"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="productId"
+                                   value="@product.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-success w-100">
+                                Add to Cart
+                            </button>
+                        </form>
+
+                        <a asp-controller="Products"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="btn btn-outline-success w-100 mt-2">
+                            View Details
+                        </a>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        <!-- Pagination -->
+        @if (ViewBag.TotalPages > 1)
+        {
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+
+                    @if (ViewBag.CurrentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               asp-controller="Products"
+                               asp-action="Index"
+                               asp-route-page="@(ViewBag.CurrentPage - 1)"
+                               asp-route-search="@ViewBag.Search"
+                               asp-route-category="@ViewBag.Category"
+                               asp-route-sortOrder="@ViewBag.SortOrder">
+                                Previous
+                            </a>
+                        </li>
+                    }
+
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                            <a class="page-link"
+                               asp-controller="Products"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-search="@ViewBag.Search"
+                               asp-route-category="@ViewBag.Category"
+                               asp-route-sortOrder="@ViewBag.SortOrder">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               asp-controller="Products"
+                               asp-action="Index"
+                               asp-route-page="@(ViewBag.CurrentPage + 1)"
+                               asp-route-search="@ViewBag.Search"
+                               asp-route-category="@ViewBag.Category"
+                               asp-route-sortOrder="@ViewBag.SortOrder">
+                                Next
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+        }
+    }
+
+</div>

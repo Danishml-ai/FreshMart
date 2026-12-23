@@ -1,0 +1,138 @@
+﻿@model IEnumerable<FreshMart.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container my-5">
+
+    <h1 class="text-success fw-bold mb-4">
+        FreshMart Admin Dashboard
+    </h1>
+
+    <!-- Dashboard Statistics -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-4">
+                <h6>Total Products</h6>
+                <h2 class="text-success">@ViewBag.TotalProducts</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-4">
+                <h6>Total Orders</h6>
+                <h2 class="text-primary">@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-4">
+                <h6>Pending Orders</h6>
+                <h2 class="text-warning">@ViewBag.PendingOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-4">
+                <h6>Received Sales</h6>
+                <h2 class="text-success">
+                    Rs. @ViewBag.TotalSales
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+    <h3 class="fw-bold mb-3">Manage Customer Orders</h3>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No orders have been placed yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.OrderDate.ToString("dd-MMM-yyyy")</td>
+                            <td>Rs. @order.TotalAmount</td>
+
+                            <td>
+                                @if (order.Status == "Received")
+                                {
+                                    <span class="badge bg-success">
+                                        Received
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <form asp-controller="Admin"
+                                      asp-action="UpdateOrderStatus"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@order.Id" />
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2">
+
+                                        <option value="Pending"
+                                                selected="@(order.Status == "Pending")">
+                                            Pending
+                                        </option>
+
+                                        <option value="Received"
+                                                selected="@(order.Status == "Received")">
+                                            Received
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm w-100">
+                                        Update
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

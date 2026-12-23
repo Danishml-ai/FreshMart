@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewData["Title"] = "My Account";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto"
+         style="max-width: 600px;">
+
+        <h2 class="text-success text-center mb-4">
+            My FreshMart Account
+        </h2>
+
+        <h5>Welcome!</h5>
+
+        <p>
+            <strong>Email:</strong>
+            @User.Identity?.Name
+        </p>
+
+        <hr />
+
+        <a asp-controller="Orders"
+           asp-action="Index"
+           class="btn btn-success w-100 mb-3">
+            View My Orders
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary w-100">
+            Continue Shopping
+        </a>
+
+    </div>
+</div>
