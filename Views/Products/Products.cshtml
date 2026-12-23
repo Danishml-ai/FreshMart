@@ -1,0 +1,57 @@
+﻿@model IEnumerable<FreshMart.Models.Product>
+
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-success fw-bold">Manage Products</h2>
+        <a asp-action="AddProduct" class="btn btn-success">+ Add New Product</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-success">
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Name</td>
+                            <td>@item.Category</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>@item.Stock</td>
+                            <td>
+                                <a asp-action="EditProduct"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-primary">Edit</a>
+
+                                <form asp-action="DeleteProduct"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Delete this product?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
