@@ -1,0 +1,121 @@
+
+/* FreshMart Homepage */
+
+.hero-section {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    padding: 55px;
+    border-radius: 18px;
+    margin: 25px auto;
+    max-width: 1250px;
+    background: linear-gradient(110deg, #e8f5e9, #c8e6c9);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-tag {
+    color: #198754;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    color: #174b2b;
+    margin: 15px 0;
+}
+
+.hero-content p {
+    font-size: 17px;
+    color: #52645a;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .section-heading h2 {
+        font-weight: 750;
+        color: #174b2b;
+    }
+
+    .section-heading p {
+        color: #777;
+    }
+
+.category-card,
+.product-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    height: 100%;
+    transition: 0.25s;
+}
+
+    .category-card:hover,
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+    }
+
+.category-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.product-image {
+    background: #f1f8f1;
+    border-radius: 12px;
+    font-size: 65px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.product-card h5 {
+    font-weight: 650;
+    font-size: 17px;
+}
+
+.product-price {
+    color: #198754;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 30px 20px;
+        margin: 15px;
+    }
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer.footer {
+    position: static !important;
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px 0;
+    line-height: normal;
+    white-space: normal;
+}
